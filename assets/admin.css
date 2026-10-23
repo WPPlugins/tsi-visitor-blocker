@@ -1,0 +1,181 @@
+/* -------------------------------------------------------
+   TSI Visitor Blocker – Admin Styles  (prefix: tsivibl-)
+------------------------------------------------------- */
+
+/* TOP ROW */
+.tsivibl-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    background: #fff;
+    padding: 14px 18px;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.tsivibl-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    flex: 1 1 auto;
+    align-items: center;
+}
+.tsivibl-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    color: #1d2327;
+}
+.tsivibl-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.tsivibl-actions .button { margin: 0; }
+
+/* COLUMN TITLES */
+.tsivibl-column-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #2271b1;
+    margin: 0 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #2271b1;
+}
+
+/* FIELD CARDS */
+.tsivibl-field {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    box-sizing: border-box;
+}
+.tsivibl-field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 8px;
+}
+.tsivibl-textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    font-size: 12px;
+    font-family: Consolas, Monaco, monospace;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    padding: 8px;
+    box-sizing: border-box;
+    resize: vertical;
+    background: #f6f7f7;
+    color: #1d2327;
+    line-height: 1.6;
+}
+.tsivibl-textarea:focus {
+    background: #fff;
+    border-color: #2271b1;
+    outline: 2px solid #2271b133;
+}
+.tsivibl-input-full {
+    display: block;
+    width: 100%;
+    font-size: 13px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    background: #f6f7f7;
+}
+.tsivibl-input-full:focus {
+    background: #fff;
+    border-color: #2271b1;
+    outline: 2px solid #2271b133;
+}
+.tsivibl-inline-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.tsivibl-input-short {
+    width: 72px;
+    font-size: 13px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    background: #f6f7f7;
+    text-align: center;
+}
+.tsivibl-between-label {
+    font-size: 13px;
+    color: #50575e;
+}
+.tsivibl-field-desc {
+    margin: 8px 0 0 0;
+    font-size: 12px;
+    color: #646970;
+    line-height: 1.5;
+}
+.tsivibl-field-desc a { color: #2271b1; }
+
+/* SAVE ROW */
+.tsivibl-submit-wrap {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #c3c4c7;
+}
+.tsivibl-submit-wrap .button { margin: 0; }
+
+/* IMPORT SECTION */
+.tsivibl-import-section {
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.tsivibl-import-section strong {
+    font-size: 13px;
+    color: #1d2327;
+}
+.tsivibl-file-input-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.tsivibl-file-input-wrap input[type="file"] { max-width: 240px; }
+.tsivibl-file-input-wrap .button { margin: 0; }
+.tsivibl-import-status {
+    font-size: 12px;
+    color: #646970;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .tsivibl-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 782px) {
+    .tsivibl-top-row { flex-direction: column; align-items: stretch; }
+    .tsivibl-actions { justify-content: flex-start; }
+}
