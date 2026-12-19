@@ -1,9 +1,11 @@
 <?php
 /**
- * TSI Visitor Blocker - Uninstall Handler
+ * TSI Visitor Blocker - uninstall.
  *
- * Runs when the plugin is deleted (not deactivated).
- * Removes all plugin options and transients.
+ * Runs when the plugin is deleted (not deactivated). Removes the plugin options.
+ * Cached lookups are transients and expire on their own.
+ *
+ * @package TSI_Visitor_Blocker
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -11,10 +13,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 /**
- * Remove all plugin data on uninstall.
+ * Delete all options of this plugin for the current site.
  */
-function tsivibl_uninstall() {
-	$tsivibl_options = [
+function tsivibl_uninstall_site() {
+	$options = array(
 		'tsivibl_blocked_ips',
 		'tsivibl_blocked_subnets',
 		'tsivibl_blocked_emails',
@@ -31,25 +33,24 @@ function tsivibl_uninstall() {
 		'tsivibl_enable_abuseipdb',
 		'tsivibl_rate_max',
 		'tsivibl_rate_period',
-		'tsivibl_logs',
-	];
-
-	// Single site cleanup.
-	foreach ( $tsivibl_options as $tsivibl_option ) {
-		delete_option( $tsivibl_option );
-	}
-
-	// Multisite cleanup.
-	if ( function_exists( 'is_multisite' ) && is_multisite() ) {
-		$tsivibl_sites = get_sites( [ 'number' => 0, 'fields' => 'ids' ] );
-		foreach ( $tsivibl_sites as $tsivibl_blog_id ) {
-			switch_to_blog( $tsivibl_blog_id );
-			foreach ( $tsivibl_options as $tsivibl_option ) {
-				delete_option( $tsivibl_option );
-			}
-			restore_current_blog();
-		}
+	);
+	foreach ( $options as $option ) {
+		delete_option( $option );
 	}
 }
 
-tsivibl_uninstall();
+if ( is_multisite() ) {
+	$tsivibl_site_ids = get_sites(
+		array(
+			'number' => 0,
+			'fields' => 'ids',
+		)
+	);
+	foreach ( $tsivibl_site_ids as $tsivibl_site_id ) {
+		switch_to_blog( $tsivibl_site_id );
+		tsivibl_uninstall_site();
+		restore_current_blog();
+	}
+} else {
+	tsivibl_uninstall_site();
+}

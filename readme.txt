@@ -3,7 +3,8 @@ Contributors: tsidigitalsolution
 Tags: security, spam, block, firewall, ip-block
 Requires at least: 5.6
 Tested up to: 7.1
-Stable tag: 1.4.1
+Requires PHP: 7.4
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,6 +13,8 @@ Protect your WordPress site from unwanted visitors, spam, bots, and brute-force 
 == Description ==
 
 TSI Visitor Blocker protects your WordPress site from unwanted visitors, spam, and brute-force attacks.
+
+An optional Pro add-on with additional protection and tools is available at [tsidigitalsolution.com](https://tsidigitalsolution.com/tsi-visitor-blocker/?utm_source=tsi-visitor-blocker&utm_medium=readme&utm_campaign=wporg). This plugin is fully functional on its own and does not require it.
 
 = Who Is This For? =
 * **Website owners** who want to stop spam form submissions
@@ -118,13 +121,28 @@ Yes. The plugin intercepts POST requests before they reach any form plugin, so i
 AbuseIPDB is a database of IP addresses reported for malicious activity. You can get a free API key at abuseipdb.com. It is entirely optional.
 
 = Will this slow down my site? =
-The plugin is lightweight. All external API calls (country lookup, AbuseIPDB) are cached using WordPress transients for 24 hours, so each IP is only checked once per day.
+The plugin is lightweight. All external API calls (country lookup, AbuseIPDB) are cached using WordPress transients for 24 hours, so each IP is only checked once per day (a failed lookup is retried after 10 minutes).
 
 = Can I import/export my blocking rules? =
 Yes. Use the export button to download your rules as a JSON file, and the import section to load them on another site.
 
 = I'm getting blocked by my own rules. What should I do? =
 Logged-in users with the "edit_posts" capability (editors and admins) are always exempt from blocking. If you are still being blocked, temporarily disable the relevant feature, save, then re-enable.
+
+= Where is the settings page? =
+Go to Settings > TSI Visitor Blocker in the WordPress admin, or use the Settings link next to the plugin on the Plugins screen.
+
+= Does the plugin remove duplicate entries or sort my lists? =
+No. Each list is saved exactly as you enter it. Entries that are not valid (for example a malformed IP address) are removed and you are told how many.
+
+= Can developers extend the plugin? =
+Yes. The plugin provides filters and actions so add-ons can extend it without changing its files.
+
+Filters: `tsivibl_visitor_ip`, `tsivibl_runtime_settings`, `tsivibl_is_whitelisted`, `tsivibl_is_blocked`, `tsivibl_is_content_blocked`, `tsivibl_sanitize_list`, `tsivibl_export_data`, `tsivibl_show_pro_promo`.
+
+Actions: `tsivibl_before_block_check`, `tsivibl_block_triggered`, `tsivibl_import_data`, `tsivibl_settings_page_top`, `tsivibl_settings_left_column`, `tsivibl_settings_right_column`, `tsivibl_settings_page_bottom`.
+
+The constant `TSIVIBL_ADDON_API` holds the version of this hook interface.
 
 = How do I uninstall the plugin? =
 Deactivate and delete the plugin from the WordPress admin. The uninstall routine removes all stored settings automatically.
@@ -139,9 +157,22 @@ Deactivate and delete the plugin from the WordPress admin. The uninstall routine
 
 == Changelog ==
 
+= 1.5.0 =
+* New: Filters and actions so add-ons can extend the plugin (see the FAQ)
+* Changed: Lists are saved exactly as entered. Entries are validated, but duplicates are no longer removed and lists are not sorted
+* New: After saving, you are told when invalid entries were removed from a list
+* Fixed: Subnet (CIDR) matching now respects the exact prefix length (for example /20)
+* Fixed: IPv6 addresses written in different notations now match each other
+* Fixed: A subnet ending in /0, which would block every visitor, is no longer accepted
+* Fixed: Importing now returns to the settings page, verifies the uploaded file and limits its size
+* Improved: Failed country and AbuseIPDB lookups are cached briefly; only public IP addresses are sent to these services
+* Improved: Settings link on the Plugins screen
+* New: Optional "Get Pro" link next to Deactivate on the Plugins screen and on the settings page; add-ons can hide it with the `tsivibl_show_pro_promo` filter
+* Removed: Unused bundled files
+
 = 1.4.1 =
 * Fixed: Inline admin CSS moved to enqueued stylesheet (wp_enqueue_style)
-* Fixed: Admin menu position changed to 80 to avoid conflict with core items
+* Fixed: Settings page placed under Settings instead of a top-level menu
 * Fixed: Sanitize callbacks now validate content type per field (IP format, email format, ISO country codes, plain text)
 * Fixed: Contributors field updated to WordPress.org username
 * Updated: External services (ip-api.com, AbuseIPDB) documented in readme
@@ -181,6 +212,9 @@ Deactivate and delete the plugin from the WordPress admin. The uninstall routine
 * Initial release: IP and subnet blocking, country blocking, email and domain blocking, comment blocking, form blocking
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Your settings are kept. Lists are no longer sorted or de-duplicated automatically. Fixes subnet (CIDR) matching and adds hooks for add-ons.
 
 = 1.4.1 =
 Maintenance release addressing WordPress.org plugin review requirements. Recommended for all users.
